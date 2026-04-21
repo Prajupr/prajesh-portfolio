@@ -3,91 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prajesh Raagav | Robotics Systems</title>
+<title>Prajesh Raagav | Robotics Engineer</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
-
 body {
     margin: 0;
     font-family: 'Orbitron', sans-serif;
     background: radial-gradient(circle at top, #0a0f1f, #02040a);
     color: #00f7ff;
-    overflow-x: hidden;
 }
 
-/* Glow effect */
-.glow {
-    text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff;
+/* HERO SECTION */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    min-height: 100vh;
 }
 
-/* Hero */
-header {
-    text-align: center;
-    padding: 100px 20px;
+/* TEXT */
+.hero-text {
+    max-width: 500px;
+    animation: fadeUp 1s ease forwards;
 }
 
-h1 {
+.hero-text h1 {
     font-size: 3rem;
+    text-shadow: 0 0 15px #00f7ff;
 }
 
 .tagline {
+    margin: 20px 0;
     opacity: 0.7;
-    margin-top: 10px;
+    line-height: 1.6;
 }
 
-/* Glass cards */
-.card {
-    backdrop-filter: blur(10px);
-    background: rgba(0, 247, 255, 0.05);
-    border: 1px solid rgba(0, 247, 255, 0.2);
-    padding: 20px;
-    margin: 20px;
-    border-radius: 15px;
-    transition: 0.3s;
+/* IMAGE */
+.hero-image img {
+    width: 280px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #00f7ff55;
+    animation: fadeIn 1.2s ease forwards;
 }
 
-.card:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 20px #00f7ff44;
-}
-
-/* Sections */
-section {
-    max-width: 1100px;
-    margin: auto;
-    padding: 40px 20px;
-}
-
-/* Grid */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
-/* Terminal */
-.terminal {
-    background: black;
-    padding: 20px;
-    font-family: monospace;
-    color: #00ff9f;
-    border-radius: 10px;
-}
-
-.cursor {
-    animation: blink 1s infinite;
-}
-
-@keyframes blink {
-    50% { opacity: 0; }
-}
-
-/* Button */
+/* BUTTON */
 .btn {
     display: inline-block;
     padding: 10px 20px;
-    background: transparent;
     border: 1px solid #00f7ff;
     color: #00f7ff;
     text-decoration: none;
@@ -99,50 +64,106 @@ section {
     color: black;
 }
 
-/* Footer */
-footer {
-    text-align: center;
-    padding: 30px;
-    opacity: 0.5;
+/* SECTION */
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
 }
 
+/* CARDS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.card {
+    backdrop-filter: blur(10px);
+    background: rgba(0, 247, 255, 0.05);
+    border: 1px solid rgba(0, 247, 255, 0.2);
+    padding: 20px;
+    margin: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00f7ff44;
+}
+
+/* TERMINAL */
+.terminal {
+    background: black;
+    padding: 20px;
+    color: #00ff9f;
+    font-family: monospace;
+    border-radius: 10px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-image img {
+        width: 200px;
+        margin-bottom: 20px;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1 class="glow">Prajesh Raagav</h1>
-    <p class="tagline">Robotics • ROS2 • Digital Twins • Autonomous Systems</p>
-    <a href="resume.pdf" class="btn">ACCESS RESUME</a>
+<header class="hero">
+
+    <div class="hero-text">
+        <h1>Prajesh Raagav</h1>
+        <p class="tagline">
+            Robotics Engineer focused on ROS2, Digital Twins, and Sim-to-Real Systems.
+        </p>
+        <a href="resume.pdf" class="btn">Download Resume</a>
+    </div>
+
+    <div class="hero-image">
+        <!-- IMPORTANT: matches your screenshot -->
+        <img src="images/Pic.png" alt="Prajesh">
+    </div>
+
 </header>
 
 <section>
-    <h2 class="glow">SYSTEM PROFILE</h2>
-    <div class="card">
-        Robotics engineer focused on sim-to-real transfer, autonomous navigation, 
-        and intelligent robotic systems. Building systems that behave identically 
-        in simulation and hardware.
-    </div>
-</section>
-
-<section>
-    <h2 class="glow">PROJECT MODULES</h2>
+    <h2>PROJECT MODULES</h2>
     <div class="grid">
 
         <div class="card">
             <h3>UR5 // ISAAC SIM</h3>
-            <p>Digital twin with LULA IK, RTX sensing, and ROS2 control loop.</p>
+            <p>Digital twin with LULA IK and ROS2 integration.</p>
         </div>
 
         <div class="card">
             <h3>AMR // ADAPTIVE DWA</h3>
-            <p>Custom Nav2 plugin adapting velocity based on LiDAR density.</p>
+            <p>Custom Nav2 plugin adapting to LiDAR density.</p>
         </div>
 
         <div class="card">
-            <h3>CAFE BOT // FSM</h3>
-            <p>Multi-state service robot with real-time decision handling.</p>
+            <h3>CAFE BOT</h3>
+            <p>Multi-state autonomous service robot.</p>
         </div>
 
         <div class="card">
@@ -154,35 +175,17 @@ footer {
 </section>
 
 <section>
-    <h2 class="glow">LIVE SYSTEM LOG</h2>
+    <h2>LIVE SYSTEM LOG</h2>
     <div class="terminal" id="terminal">
         > Initializing PrajeshOS...<br>
     </div>
 </section>
 
-<section>
-    <h2 class="glow">SKILL MATRIX</h2>
-    <div class="card">
-        ROS2 • Gazebo • Isaac Sim • MoveIt2 • Python • C++ • Embedded • AI • Computer Vision
-    </div>
-</section>
-
-<section>
-    <h2 class="glow">CONTACT NODE</h2>
-    <div class="card">
-        Email: prajeshrobotics@gmail.com <br>
-        GitHub: github.com/Prajupr <br>
-        LinkedIn: linkedin.com/in/prajesh-raagav-k
-    </div>
-</section>
-
-<footer>
+<footer style="text-align:center; padding:30px; opacity:0.5;">
     SYSTEM ONLINE • © 2026
 </footer>
 
 <script>
-
-/* Terminal animation */
 const lines = [
 "> Loading ROS2 nodes...",
 "> Connecting to Isaac Sim...",
@@ -200,7 +203,6 @@ function typeLine() {
     }
 }
 setTimeout(typeLine, 1000);
-
 </script>
 
 </body>
