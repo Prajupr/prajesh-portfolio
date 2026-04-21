@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prajesh Raagav | Robotics Systems</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: radial-gradient(circle at top, #0a0f1f, #02040a);
+    color: #00f7ff;
+    overflow-x: hidden;
+}
+
+/* Glow effect */
+.glow {
+    text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff;
+}
+
+/* Hero */
+header {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+.tagline {
+    opacity: 0.7;
+    margin-top: 10px;
+}
+
+/* Glass cards */
+.card {
+    backdrop-filter: blur(10px);
+    background: rgba(0, 247, 255, 0.05);
+    border: 1px solid rgba(0, 247, 255, 0.2);
+    padding: 20px;
+    margin: 20px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #00f7ff44;
+}
+
+/* Sections */
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* Terminal */
+.terminal {
+    background: black;
+    padding: 20px;
+    font-family: monospace;
+    color: #00ff9f;
+    border-radius: 10px;
+}
+
+.cursor {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #00f7ff;
+    color: #00f7ff;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.btn:hover {
+    background: #00f7ff;
+    color: black;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    opacity: 0.5;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="glow">Prajesh Raagav</h1>
+    <p class="tagline">Robotics • ROS2 • Digital Twins • Autonomous Systems</p>
+    <a href="resume.pdf" class="btn">ACCESS RESUME</a>
+</header>
+
+<section>
+    <h2 class="glow">SYSTEM PROFILE</h2>
+    <div class="card">
+        Robotics engineer focused on sim-to-real transfer, autonomous navigation, 
+        and intelligent robotic systems. Building systems that behave identically 
+        in simulation and hardware.
+    </div>
+</section>
+
+<section>
+    <h2 class="glow">PROJECT MODULES</h2>
+    <div class="grid">
+
+        <div class="card">
+            <h3>UR5 // ISAAC SIM</h3>
+            <p>Digital twin with LULA IK, RTX sensing, and ROS2 control loop.</p>
+        </div>
+
+        <div class="card">
+            <h3>AMR // ADAPTIVE DWA</h3>
+            <p>Custom Nav2 plugin adapting velocity based on LiDAR density.</p>
+        </div>
+
+        <div class="card">
+            <h3>CAFE BOT // FSM</h3>
+            <p>Multi-state service robot with real-time decision handling.</p>
+        </div>
+
+        <div class="card">
+            <h3>BARC SYSTEM</h3>
+            <p>Navigation in GPS-denied hazardous environments.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="glow">LIVE SYSTEM LOG</h2>
+    <div class="terminal" id="terminal">
+        > Initializing PrajeshOS...<br>
+    </div>
+</section>
+
+<section>
+    <h2 class="glow">SKILL MATRIX</h2>
+    <div class="card">
+        ROS2 • Gazebo • Isaac Sim • MoveIt2 • Python • C++ • Embedded • AI • Computer Vision
+    </div>
+</section>
+
+<section>
+    <h2 class="glow">CONTACT NODE</h2>
+    <div class="card">
+        Email: prajeshrobotics@gmail.com <br>
+        GitHub: github.com/Prajupr <br>
+        LinkedIn: linkedin.com/in/prajesh-raagav-k
+    </div>
+</section>
+
+<footer>
+    SYSTEM ONLINE • © 2026
+</footer>
+
+<script>
+
+/* Terminal animation */
+const lines = [
+"> Loading ROS2 nodes...",
+"> Connecting to Isaac Sim...",
+"> Initializing Nav2 stack...",
+"> Sensor fusion active...",
+"> System ready."
+];
+
+let i = 0;
+function typeLine() {
+    if (i < lines.length) {
+        document.getElementById("terminal").innerHTML += lines[i] + "<br>";
+        i++;
+        setTimeout(typeLine, 800);
+    }
+}
+setTimeout(typeLine, 1000);
+
+</script>
+
+</body>
+</html>
